@@ -35,16 +35,27 @@
         <div class="eyebrow">玄天世界 · 原創仙俠百科</div>
         <h1 id="hero-title">入閣觀萬象，<br><span>一卷識仙途。</span></h1>
         <p>山海有界，求知無涯。從一縷靈氣到萬千道途，<br>在這座雲上書閣，讀懂屬於玄天的修仙世界。</p>
-        <div class="hero-actions"><a class="button" href="#catalog">探訪藏經 <span aria-hidden="true">↓</span></a><a class="text-link" href="#reading-path">初入仙途，從這裡開始 ↗</a></div>
+        <div class="hero-actions"><a class="button" href="#catalog">探訪藏經 <span aria-hidden="true">↓</span></a><a class="text-link" href="#reading-path">初入仙途，從這裡開始 ↗</a><a class="text-link" href="#route">修行路線探索 ↗</a></div>
       </div>
       <figure class="hero-art"><img src="assets/landscape.svg" width="620" height="520" alt="金色圓月下，玄天藏經閣矗立在青山雲海之間"><span class="hero-stamp" aria-hidden="true">山海藏卷 · 靜候知音</span><figcaption>一山一閣，一卷一世界</figcaption></figure>
     </section>
-    <div class="archive-strip" aria-label="典籍概要"><span class="strip-title">萬卷皆有源，道途自此開</span><p><strong id="category-total">04</strong>知識分類</p><p><strong>08</strong>靈根設定</p><p><strong>06</strong>宗門傳承</p></div>
+    <div class="archive-strip" aria-label="典籍概要"><span class="strip-title">萬卷皆有源，道途自此開</span><p><strong id="category-total">07</strong>知識分類</p><p><strong>08</strong>靈根設定</p><p><strong>06</strong>宗門傳承</p></div>
+    <section id="route" class="section" aria-labelledby="route-title">
+      <div class="section-heading"><div><span class="section-label">Explore your path / 仙途探索</span><h2 id="route-title">擇靈根，問仙途</h2></div><p>依虛構世界規則，找到適合閱讀的典籍。</p></div>
+      <noscript><p class="noscript-note">啟用 JavaScript 可探索路線；也可直接閱讀下方七卷典籍。</p></noscript>
+      <div class="route-layout"><form id="route-form" class="route-form" hidden>
+        <label for="root-choice">靈根適性</label><select id="root-choice" required><option value="unknown">尚未決定</option><option value="金">金</option><option value="木">木</option><option value="水">水</option><option value="火">火</option><option value="土">土</option><option value="雷">雷</option><option value="冰">冰</option><option value="風">風</option></select>
+        <label for="goal-choice">想探索的方向</label><select id="goal-choice" required><option value="auto">依靈根推薦</option><option value="sword">劍訣與御風</option><option value="alchemy">靈植與丹火</option><option value="water">水鏡與傳訊</option><option value="shield">護陣與營建</option><option value="thunder">雷紋與迅行</option><option value="ice">冰障與封存</option></select>
+        <label for="focus-choice">想先閱讀的內容</label><select id="focus-choice"><option value="techniques">功法</option><option value="elixirs">丹藥</option><option value="beasts">靈獸</option><option value="artifacts">法寶</option></select>
+        <div class="route-actions"><button class="button" type="submit">生成閱讀路線</button><button type="reset" class="clear-search">重設</button></div>
+      </form><div class="route-result" id="route-result" aria-live="polite"><p class="section-label">推薦結果</p><h3 id="route-sect">等待選擇</h3><p id="route-reason">選擇靈根和興趣後，顯示建議宗門與閱讀順序。所有角色從引氣起步。</p><p id="route-note" class="note" hidden></p><ol id="route-links"></ol></div></div>
+      <p class="storage-status">本功能以 JavaScript 固定規則計算，不呼叫 LLM，不是現實人格或命運測驗。</p>
+    </section>
     <section id="catalog" class="section" aria-labelledby="catalog-title">
       <div class="section-heading"><div><span class="section-label">Explore the archive / 藏經目錄</span><h2 id="catalog-title">擇一卷，入此山海</h2></div><p>以分類探路，以關鍵字尋卷。</p></div>
       <div id="search-tools" hidden>
         <div class="search-box"><svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="m15 15 6 6"/></svg><label for="archive-search">尋找典籍</label><input id="archive-search" type="search" placeholder="輸入靈根、雷宗、境界…" autocomplete="off"><button id="clear-search" class="clear-search" type="button">清除</button></div>
-        <div class="filter-row"><div class="filters" role="group" aria-label="典籍分類"><button type="button" class="filter-button" data-filter="all" aria-pressed="true">全部典籍</button><button type="button" class="filter-button" data-filter="roots" aria-pressed="false">靈根</button><button type="button" class="filter-button" data-filter="sects" aria-pressed="false">宗門</button><button type="button" class="filter-button" data-filter="realms" aria-pressed="false">境界</button><button type="button" class="filter-button" data-filter="artifacts" aria-pressed="false">法寶</button><button type="button" class="filter-button" data-filter="saved" aria-pressed="false">我的收藏</button></div><p id="result-count" class="result-count" aria-live="polite">共 4 卷典籍</p></div>
+        <div class="filter-row"><div class="filters" role="group" aria-label="典籍分類"><button type="button" class="filter-button" data-filter="all" aria-pressed="true">全部典籍</button><button type="button" class="filter-button" data-filter="roots" aria-pressed="false">靈根</button><button type="button" class="filter-button" data-filter="sects" aria-pressed="false">宗門</button><button type="button" class="filter-button" data-filter="realms" aria-pressed="false">境界</button><button type="button" class="filter-button" data-filter="artifacts" aria-pressed="false">法寶</button><button type="button" class="filter-button" data-filter="techniques" aria-pressed="false">功法</button><button type="button" class="filter-button" data-filter="elixirs" aria-pressed="false">丹藥</button><button type="button" class="filter-button" data-filter="beasts" aria-pressed="false">靈獸</button><button type="button" class="filter-button" data-filter="saved" aria-pressed="false">我的收藏</button></div><p id="result-count" class="result-count" aria-live="polite">共 7 卷典籍</p></div>
       </div>
       <noscript><p class="noscript-note">下方可直接閱讀全部典籍。啟用 JavaScript 後可使用搜尋、分類與本機收藏。</p></noscript>
       <div id="catalog-grid" class="catalog-grid">
@@ -76,6 +87,21 @@
           <p>器有所長，亦有所限。翻閱四件原創法寶，了解品階、共鳴門檻與使用代價。</p>
           <div class="card-bottom"><span class="card-tag">器物與共鳴</span><a class="card-read" href="pages/artifacts.html" aria-label="閱讀法寶圖鑑">展卷閱讀 ↗</a></div>
         </article>
+        <article class="catalog-card" data-id="techniques" data-category="techniques">
+          <div class="card-top"><span class="card-volume">卷五 · 功法與傳承</span><button class="save-button" type="button" aria-label="收藏功法典籍" aria-pressed="false" hidden>收藏 ＋</button></div>
+          <span class="card-symbol" aria-hidden="true">功</span><h3><a href="pages/techniques.html">功法典籍</a></h3><p>功法是練習靈力控制的規則。從公開引氣教材到六宗傳承，理解練習、紀錄與驗證。</p>
+          <div class="card-bottom"><span class="card-tag">功法與傳承</span><a class="card-read" href="pages/techniques.html" aria-label="閱讀功法典籍">展卷閱讀 ↗</a></div>
+        </article>
+        <article class="catalog-card" data-id="elixirs" data-category="elixirs">
+          <div class="card-top"><span class="card-volume">卷六 · 丹藥與資源</span><button class="save-button" type="button" aria-label="收藏丹藥與煉製" aria-pressed="false" hidden>收藏 ＋</button></div>
+          <span class="card-symbol" aria-hidden="true">丹</span><h3><a href="pages/elixirs.html">丹藥與煉製</a></h3><p>探索丹霞谷的靈材紀錄、丹火觀察與虛構丹藥用途；資源不能取代境界驗證。</p>
+          <div class="card-bottom"><span class="card-tag">丹藥與資源</span><a class="card-read" href="pages/elixirs.html" aria-label="閱讀丹藥與煉製">展卷閱讀 ↗</a></div>
+        </article>
+        <article class="catalog-card" data-id="spirit-beasts" data-category="beasts">
+          <div class="card-top"><span class="card-volume">卷七 · 靈獸與生態</span><button class="save-button" type="button" aria-label="收藏靈獸圖鑑" aria-pressed="false" hidden>收藏 ＋</button></div>
+          <span class="card-symbol" aria-hidden="true">獸</span><h3><a href="pages/spirit-beasts.html">靈獸圖鑑</a></h3><p>認識雲尾鶴、伏岩狸、月潮魚三種原創靈獸的棲地、觀察特徵與保護原則。</p>
+          <div class="card-bottom"><span class="card-tag">靈獸與生態</span><a class="card-read" href="pages/spirit-beasts.html" aria-label="閱讀靈獸圖鑑">展卷閱讀 ↗</a></div>
+        </article>
       </div>
       <p id="empty-state" class="empty-state" hidden></p><p id="storage-status" class="storage-status" role="status"></p>
     </section>
@@ -87,7 +113,7 @@
   <footer class="site-footer">
     <div class="wrap footer-inner">
       <div><span class="footer-brand">玄天藏經閣</span><p>此間山海，皆為原創虛構設定。願每一份好奇，都有典籍可循。</p></div>
-      <div class="footer-links"><a href="index.html#about">關於本閣</a><a href="AGENTS.md">編纂規則</a><a href="#top">回到頁首 ↑</a></div>
+      <div class="footer-links"><a href="index.html#about">關於本閣</a><a href="AGENTS.md">編纂規則</a><a href="week10/wiki/index.html">LLM Wiki</a><a href="week10/slides/index.html">教學簡報</a><a href="#top">回到頁首 ↑</a></div>
     </div>
   </footer>
 </body>

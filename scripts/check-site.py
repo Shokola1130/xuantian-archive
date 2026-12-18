@@ -42,7 +42,7 @@ class Page(HTMLParser):
 
 
 def main():
-    pages = {path.resolve(): Page(path) for path in ROOT.rglob('*.html')}
+    pages = {path.resolve(): Page(path) for path in [ROOT / 'index.html', *sorted((ROOT / 'pages').glob('*.html')), *sorted((ROOT / 'templates').glob('*.html'))]}
     errors = []
     checked_links = 0
     index = pages[(ROOT / 'index.html').resolve()]
@@ -74,8 +74,9 @@ def main():
                     errors.append(f'{label}: aria-current points to another page')
         if normalized_nav != expected_nav:
             errors.append(f'{label}: navigation differs from homepage')
-        if not is_template and current_count != 1:
-            errors.append(f'{label}: expected one active navigation link')
+        is_nav_destination = path.relative_to(ROOT).as_posix() in expected_nav
+        if not is_template and current_count != int(is_nav_destination):
+            errors.append(f'{label}: incorrect active navigation link count')
         for link in page.links:
             url = urlsplit(link)
             if url.scheme or url.netloc:

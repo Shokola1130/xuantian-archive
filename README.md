@@ -58,3 +58,10 @@ GitHub Pages 已發布，並完成公開網站的桌面與手機瀏覽器驗收�
 - [法寶圖鑑擴充示範](https://shokola1130.github.io/xuantian-archive/pages/artifacts.html)
 
 完整實測項目與驗證限制見 CHANGELOG.md。網站檔案與公開專案均不含學生的個人繳交資料。
+
+## 期末版 v2.0
+
+首頁七卷典籍，加上功法、丹藥、靈獸，並提供互動式修行路線探索（固定規則）。選擇靈根、興趣及延伸閱讀類別；不輸入個資，不呼叫 LLM。
+
+- [LLM Wiki](week10/wiki/index.html) 與 [教學簡報](week10/slides/index.html)
+- [期末驗收紀錄](docs/final-test.md)

@@ -207,3 +207,17 @@ details p { padding-top: 13px; margin-bottom: 0 !important; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition: none !important; animation: none !important; }
 }
+
+/* Final project: reuse archive palette and layout. */
+.route-layout {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:26px;align-items:stretch}
+.route-form,.route-result {padding:24px 28px;border:1px solid var(--line);background:var(--surface);min-width:0}
+.route-form label {display:block;font-size:14px;color:var(--jade);margin:8px 0 4px;}
+.route-form select {font:inherit;display:block;width:100%;padding:9px 12px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:3px;}
+.route-actions {display:flex;gap:16px;align-items:center;margin-top:22px;flex-wrap:wrap}
+.route-result h3 {font:32px/1.4 var(--serif);color:var(--gold);margin:8px 0}
+.route-result p {margin:8px 0;color:var(--muted)}
+.route-result .note {font-size:14px}
+.route-result ol {padding-left:24px;margin:12px 0}
+.route-result li {padding:5px 0}
+.route-result a {color:var(--jade);text-decoration:underline;text-underline-offset:4px;}
+@media(max-width:760px){.route-layout{grid-template-columns:1fr}.route-form,.route-result{padding:18px}.route-result h3{font-size:27px}}

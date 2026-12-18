@@ -25,7 +25,10 @@ xuantian-archive/
 │   ├── spirit-roots.html
 │   ├── sects.html
 │   ├── cultivation.html
-│   └── artifacts.html
+│   ├── artifacts.html
+│   ├── techniques.html
+│   ├── elixirs.html
+│   └── spirit-beasts.html
 ├── templates/
 │   └── article-template.html
 ├── docs/
@@ -75,7 +78,7 @@ HTML 檔名使用英文小寫 kebab-case，例如 spirit-beasts.html。頁面放
 4. 重用 assets/style.css 與 assets/site.js，需要新元件時先找可重用樣式，再以小幅增補處理。
 5. 在 assets/catalog.js 的 window.ARCHIVE_CATALOG 加入一筆 id、title、category、href、summary、keywords。href 以專案根目錄為基準，例如 pages/artifacts.html。
 6. 在 index.html 的 #catalog-grid 加入對應 .catalog-card，設定 data-id、data-category，卡片全文須與 catalog.js 摘要一致。更新首頁分類數字。
-7. 若新增頂層分類，同步修改所有 HTML（含模板）的主導覽、首頁篩選按鈕，並讓各頁 aria-current="page" 僅出現在自身連結。一般分類內文章沿用既有頂層導覽。
+7. 若新增頂層分類，同步修改所有 HTML（含模板）的主導覽、首頁篩選按鈕，並讓各頁 aria-current="page" 僅出現在自身連結。一般延伸文章沿用既有五項主導覽（主導覽不標示 aria-current，麵包屑標示目前頁面），分類可新增首頁篩選按鈕。
 8. 更新至少兩篇舊文章的相關典籍，讓新頁可以由首頁及舊頁抵達。不要製造只靠直接輸入網址才能看到的孤立頁面。
 9. 執行第 8 節驗收，修正後再測。將檔案、規則、結果、限制寫進 CHANGELOG.md。擴充示範另寫 docs/extension-demo.md。
 
@@ -89,12 +92,12 @@ HTML 檔名使用英文小寫 kebab-case，例如 spirit-beasts.html。頁面放
 
 再開啟 `index.html`，並以 `python -m http.server 8000` 驗證 HTTP 與 repository 子路徑。使用瀏覽器完成以下項目。
 
-- 五個正式頁面都能閱讀，所有主導覽、目錄、相關連結與返回首頁有效。
+- 八個正式頁面都能閱讀，所有主導覽、目錄、相關連結與返回首頁有效。
 - 首頁搜尋「雷」能找到相關典籍，輸入不存在的詞顯示空結果。選取分類後，搜尋與分類採交集。清除能恢復結果。
 - 收藏一篇典籍後切至「我的收藏」可找到它，重新載入後保留。取消收藏後更新列表。儲存不可用時提示使用者。
 - 手機選單開合、Escape 關閉與 aria-expanded 同步。桌面恢復導覽顯示。
 - 在 320px、390px、768px、1440px 寬度檢查文字、卡片、表格和選單。沒有橫向捲動、遮擋或破版。
-- 關閉 JavaScript 仍可閱讀五頁。瀏覽器主控台沒有本專案錯誤。
+- 關閉 JavaScript 仍可閱讀八頁。瀏覽器主控台沒有本專案錯誤。
 - GitHub Pages 部署後以實際回傳網址檢查首頁與深層頁面。只有得到發布結果及成功回應，才能寫「已發布」。
 
 交付時列出完成內容、實測結果及未完成項目。未取得真實網址時，清楚標示「待發布」，禁止編造 repository 或網站網址。
@@ -102,3 +105,7 @@ HTML 檔名使用英文小寫 kebab-case，例如 spirit-beasts.html。頁面放
 ## 9. 修改日誌
 
 每次內容或功能更新都在 CHANGELOG.md 最上方新增日期與版本，記錄需求、實際變更檔案、遵循的規則、驗證方法與結果、仍待處理的事項。只有實際跑過的測試可記為通過。修正發布設定也須記錄。文件結構與實際專案不一致時，同步更新本檔及 README.md。
+
+## 10. 期末擴充規則
+
+三篇新卷：功法、丹藥、靈獸，列於首頁分類，不增加頂層主導覽。功法與丹藥沿用 week10/raw/S05、S06；靈獸為本次原創設定。新增條目必須有首頁索引及至少兩篇舊卷反向導覽。路線探索以固定根系對應、興趣優先、適性不符提醒、引氣起步及有效閱讀連結為規則，不自動判定命運，不呼叫 LLM。week10 是獨立教學子專案，結構檢查分開執行。

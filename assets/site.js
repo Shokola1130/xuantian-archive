@@ -111,3 +111,40 @@
   syncBookmarkButtons();
   updateCatalog();
 })();
+
+// Final project: rule-based reading route. No external requests or personal data.
+(() => {
+  const form = document.querySelector("#route-form");
+  if (!form) return;
+  const roots = {"金":"sword","風":"sword","木":"alchemy","火":"alchemy","水":"water","土":"shield","雷":"thunder","冰":"ice"};
+  const schools = {
+    sword:["青嵐劍宗","金、風適性常見。先看劍訣及穩定步法。"],
+    alchemy:["丹霞谷","木、火適性常見。先看靈植觀察、控火及材料札記。"],
+    water:["聽潮閣","水靈根常見。先看水鏡及傳訊紀錄。"],
+    shield:["厚土門","土適性常見。先看護陣與陣腳考核。"],
+    thunder:["九霄雷宗","雷靈根常見。其他靈根可通過適性考核入門。"],
+    ice:["霜華宮","冰、水適性常見。先看冰障及靜息法。"]
+  };
+  const accepted = {sword:["金","風"],alchemy:["木","火"],water:["水"],shield:["土"],thunder:["雷"],ice:["冰","水"]};
+  const focus = {techniques:["pages/techniques.html","功法典籍"],elixirs:["pages/elixirs.html","丹藥與煉製"],beasts:["pages/spirit-beasts.html","靈獸圖鑑"],artifacts:["pages/artifacts.html","法寶圖鑑"]};
+  const root = document.querySelector("#root-choice"), goal = document.querySelector("#goal-choice"), choice = document.querySelector("#focus-choice");
+  const name = document.querySelector("#route-sect"), reason = document.querySelector("#route-reason"), note = document.querySelector("#route-note"), links = document.querySelector("#route-links");
+  function resetResult(){name.textContent="等待選擇";reason.textContent="選擇靈根和興趣後，顯示建議宗門與閱讀順序。所有角色從引氣起步。";note.hidden=true;links.replaceChildren();}
+  function addLink(href,label){const li=document.createElement("li"),a=document.createElement("a");a.href=href;a.textContent=label;li.append(a);links.append(li);}
+  form.hidden=false;
+  form.addEventListener("submit",event=>{
+    event.preventDefault();
+    const key=goal.value==="auto"?roots[root.value]:goal.value;
+    const school=schools[key];links.replaceChildren();
+    if(!school){name.textContent="先讀公開引氣教材";reason.textContent="尚未決定靈根與興趣時，先比較八種靈根及六宗，再選擇路線。";}
+    else{name.textContent=school[0];reason.textContent=school[1];}
+    const mismatch=school && root.value!=="unknown" && !accepted[key].includes(root.value);
+    note.hidden=false;
+    note.textContent=mismatch?"興趣與常見適性不同：保留選擇，先確認宗門的適性考核。所有角色仍從引氣起步。":"所有角色均從引氣起步，宗門須依考核決定，推薦不保證錄取或進階。";
+    addLink("pages/spirit-roots.html","認識靈根系統");
+    addLink("pages/sects.html#six-sects","比較六大宗門");
+    addLink("pages/cultivation.html","了解修煉境界");
+    const [href,label]=focus[choice.value];addLink(href,"延伸閱讀："+label);
+  });
+  form.addEventListener("reset",resetResult);
+})();
